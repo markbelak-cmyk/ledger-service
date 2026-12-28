@@ -28,3 +28,14 @@ class OrderResponse(BaseModel):
     account_id: str
     amount_cents: int
     status: str
+
+
+class TransferRequest(BaseModel):
+    from_account_id: str
+    to_account_id: str
+    amount_cents: int = Field(gt=0)
+
+
+class RefundRequest(BaseModel):
+    id: str
+    amount_cents: int = Field(gt=0)
